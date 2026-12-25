@@ -1,0 +1,32 @@
+schema = 1
+
+[workspace]
+main = "vision"
+
+[env.vision]
+python = "3.12"
+add = ["camera-sdk==1.0"]
+imports = ["camera_sdk"]
+
+[env.legacy]
+extends = "vision"
+add = ["old-grasp==1.0"]
+imports = ["camera_sdk", "old_grasp"]
+
+[env.modern]
+extends = "vision"
+imports = ["camera_sdk"]
+
+[env.stable]
+extends = "vision"
+override = ["camera-sdk==1.0"]
+imports = ["camera_sdk"]
+
+[env.paper]
+extends = "vision"
+imports = ["camera_sdk"]
+
+[env.other]
+python = "3.12"
+add = ["camera-sdk==1.0"]
+imports = ["camera_sdk"]

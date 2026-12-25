@@ -1,0 +1,20 @@
+schema = 1
+
+[workspace]
+main = "robot"
+
+[env.robot]
+python = "3.12"
+
+[env.sim]
+extends = "robot"
+
+[env.vision]
+extends = "robot"
+
+[target.simulate]
+script = "simulation/run.py"
+env = "sim"
+
+[bindings.directories]
+perception = "vision"

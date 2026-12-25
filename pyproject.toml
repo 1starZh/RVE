@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rve-robotics"
+version = "0.1.0.dev0"
+description = "Robotics Virtual Environment — Python environment trees and project command routing"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = ["robotics", "virtual-environments", "python", "reproducibility"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Build Tools",
+]
+dependencies = ["pip>=24", "packaging>=24", "tomlkit>=0.12", "uv>=0.8"]
+
+[project.optional-dependencies]
+dev = ["numpy>=1.26", "pytest>=8", "build", "ruff", "setuptools>=77", "wheel"]
+
+[project.scripts]
+rve = "env_management.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["env_management", "env_management.*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

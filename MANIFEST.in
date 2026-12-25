@@ -1,0 +1,9 @@
+# Ship everything needed for the installer and the documented examples.
+include README.md README.zh-CN.md LICENSE CONTRIBUTING.md SECURITY.md install.sh
+include docs/guide.md docs/guide.zh-CN.md docs/architecture.md
+include packaging/README.md packaging/install.py packaging/bash_setup.py packaging/bootstrap.lock packaging/online.sh
+include scripts/build_release.py scripts/build_online_installer.py scripts/benchmark_startup.py
+include examples/*/README.md examples/*/rve.toml examples/robot_lab/rve.toml.in
+include examples/quickstart/*.py examples/quickstart/perception/*.py examples/quickstart/simulation/*.py
+include examples/robot_lab/*.py examples/robot_lab/fixtures/*.py examples/robot_lab/tasks/*.py
+include tests/conftest.py tests/wheelhouse.py tests/test_*.py

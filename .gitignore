@@ -1,0 +1,54 @@
+# Python environments, bytecode and test output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Packaging and locally built release bundles
+/build/
+/dist/
+*.egg-info/
+*.whl
+/packaging/release.json
+/packaging/runtime.tar.gz
+/packaging/wheels/
+
+# RVE state is local. Only these runnable examples generate machine-specific locks.
+.rve/
+/examples/*/rve-locks/
+/examples/*/wheelhouse/
+
+# Local configuration, credentials and editor files
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+.aws/
+.ssh/
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+*.log
+
+# Private planning and automation workspaces
+/.superpowers/
+/.agents/
+/.codex/
+/.claude/
+/docs/superpowers/

@@ -1,0 +1,22 @@
+schema = 1
+
+[workspace]
+main = "robot"
+
+[env.robot]
+python = "@PYTHON@"
+add = ["tabletop-sim==1.0"]
+imports = ["tabletop_sim"]
+
+[env.legacy]
+extends = "robot"
+add = ["legacy-bench==1.0"]
+imports = ["legacy_bench", "tabletop_sim"]
+
+# Installing modern-bench in the temporary project adds the override here.
+[env.modern]
+extends = "robot"
+
+[bindings.modules]
+"tasks.legacy" = "legacy"
+"tasks.modern" = "modern"

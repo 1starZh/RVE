@@ -1,0 +1,45 @@
+schema = 1
+
+[workspace]
+main = "r1pro"
+
+# 主环境同时提供公共依赖。各节点的 imports 只用于自身发布前的导入检查。
+[env.r1pro]
+python = "3.12"
+add = ["numpy==1.26.4", "packaging==24.2"]
+imports = ["numpy", "packaging"]
+
+[env.sim]
+extends = "r1pro"
+add = ["mujoco==3.3.7"]
+imports = ["numpy", "mujoco"]
+
+[env.vision]
+extends = "r1pro"
+python = "3.11"
+override = ["numpy==2.2.6"]
+imports = ["numpy", "packaging"]
+
+# 已命名的运行目标。script 和 module 二选一。
+[target.demo]
+script = "main.py"
+env = "r1pro"
+
+[target.simulate]
+script = "simulation/run.py"
+env = "sim"
+
+[target.detect]
+module = "perception.detect"
+env = "vision"
+
+# 即便脚本放在感知目录，也可以单独指定它使用主环境。
+[target.export]
+script = "perception/export.py"
+env = "r1pro"
+
+# 其他脚本按目录归属。目录与继承树互相独立。
+[bindings.directories]
+"simulation" = "sim"
+"perception" = "vision"
+"perception/calibration" = "r1pro"
