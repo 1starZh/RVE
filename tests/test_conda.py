@@ -265,9 +265,12 @@ def test_without_conda_active_hooks_require_conda_executable(mixed_prefix, tmp_p
     assert missing.value.code == 4
 
 
-def test_external_run_warns_on_drift_and_keeps_user_status(mixed_prefix, cli, monkeypatch):
+def test_external_run_warns_on_drift_and_keeps_user_status(
+    mixed_prefix, cli, tmp_path, monkeypatch
+):
     prefix, site = mixed_prefix
-    monkeypatch.setenv("PATH", "/usr/bin:/bin")
+    # Exercise the direct launcher even on runners with conda in /usr/bin.
+    monkeypatch.setenv("PATH", str(tmp_path))
     assert cli("init", "--empty").returncode == 0
     assert cli("attach", "external", "--conda", str(prefix)).returncode == 0
     (site / "plain_dist-1.0.dist-info/METADATA").write_text(
